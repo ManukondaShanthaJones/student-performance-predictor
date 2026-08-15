@@ -7,14 +7,11 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 print("STUDENT PERFORMANCE PREDICTOR")
-print("Predicts a student's final grade (G3)")
-print("using academic, study and lifestyle factors.")
 
 data = pd.read_csv("data/student_data.csv")
 print("Shape:", data.shape)
 
-X = data[
-    [
+X = data[[
         "studytime",
         "failures",
         "absences",
@@ -24,13 +21,9 @@ X = data[
         "goout",
         "G1",
         "G2"
-    ]
-]
-
+    ]]
 y = data["G3"]
-
 categorical_features = ["famsup", "internet"]
-
 numerical_features = [
     "studytime",
     "failures",
